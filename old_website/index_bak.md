@@ -1,5 +1,6 @@
 ---
 layout: default
+sitemap: false
 ---
 <!--title: "Dr. Christina Ertural"-->
 <!-- Link the CSS file -->
@@ -17,5 +18,4 @@ Create a container for the JavaScript-generated content
 <!--<script src="scripts/index.js"></script> -->
 
 
-new page wip test123
 
