@@ -602,6 +602,24 @@
         document.body.classList.toggle("night-mode", isNight);
       }
 
+    // Smart-Header: blendet beim Runterscrollen aus und beim Hochscrollen wieder ein
+      const siteHeader = document.querySelector("header");
+      let lastScrollY = window.scrollY;
+
+      window.addEventListener("scroll", () => {
+        const currentScrollY = window.scrollY;
+        const menuOpen = document.querySelector(".menu")?.classList.contains("active");
+
+        if (currentScrollY <= 60 || menuOpen) {
+          siteHeader.classList.remove("header-hidden");
+        } else if (currentScrollY > lastScrollY + 6) {
+          siteHeader.classList.add("header-hidden");
+        } else if (currentScrollY < lastScrollY - 6) {
+          siteHeader.classList.remove("header-hidden");
+        }
+        lastScrollY = currentScrollY;
+      }, { passive: true });
+
       updateSkyByTimeOfDay();
       setInterval(updateSkyByTimeOfDay, 60 * 1000);
       document.addEventListener("visibilitychange", () => {
