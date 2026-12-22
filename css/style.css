@@ -36,8 +36,8 @@ body.night-mode {
   --text-main: #e2e8f0;
   --text-muted: #cbd5e1;
   --heading-color: #f8fafc;
-  --primary: #60a5fa;
-  --primary-dark: #93c5fd;
+  --primary: #a78bfa;
+  --primary-dark: #c4b5fd;
 
   --glass-bg: rgba(18, 26, 48, 0.68);
   --glass-bg-hover: rgba(26, 38, 68, 0.80);
@@ -57,7 +57,7 @@ body.night-mode {
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
 }
 
@@ -68,7 +68,7 @@ body {
   color: var(--text-main);
   background-color: var(--sky-bg);
   transition: background-color 2s ease, color 0.8s ease;
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
 }
 
@@ -261,7 +261,7 @@ body::after {
 }
 
 /* ==========================================================================
-   Navigation Header
+   Navigation Header (Smart Auto-Hide / Reveal)
    ========================================================================== */
 header {
   position: sticky;
@@ -278,7 +278,6 @@ header {
 header.header-hidden {
   transform: translateY(-100%);
 }
-
 
 nav {
   display: flex;
@@ -298,7 +297,7 @@ nav {
 }
 
 .logo::before {
-  content: "\f0c3"; /* Font Awesome Erlenmeyer-Kolben (fa-flask) */
+  content: "\f0c3";
   font-family: "Font Awesome 6 Free";
   font-weight: 900;
   font-size: 1.1rem;
@@ -384,7 +383,7 @@ nav {
   height: 190px;
   border-radius: 50%;
   padding: 4px;
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.55), rgba(255, 255, 255, 0.7));
+  background: linear-gradient(135deg, rgba(94, 54, 163, 0.55), rgba(255, 255, 255, 0.75));
   box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
   flex-shrink: 0;
 }
@@ -459,13 +458,14 @@ section {
    ========================================================================== */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
 
 .project-card {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   padding: 26px 24px;
   background: var(--glass-bg);
   backdrop-filter: blur(14px);
@@ -493,7 +493,7 @@ section {
   justify-content: center;
   font-size: 1.2rem;
   margin-bottom: 16px;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+  box-shadow: 0 4px 12px rgba(94, 54, 163, 0.28);
 }
 
 .project-card h3 {
@@ -526,13 +526,18 @@ section {
 }
 
 /* ==========================================================================
-   Curriculum Vitae Section
+   Curriculum Vitae & Skill Portfolio Section
    ========================================================================== */
 .cv-content {
   width: 100%;
   margin: 0 auto;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 32px;
+}
+
+.cv-section {
+  min-width: 0;
 }
 
 .cv-section h3 {
@@ -547,6 +552,7 @@ section {
 }
 
 .cv-item {
+  min-width: 0;
   padding: 22px 26px;
   margin-bottom: 16px;
   background: var(--glass-bg);
@@ -557,6 +563,7 @@ section {
   border-radius: 12px;
   box-shadow: var(--glass-shadow);
   transition: background 0.8s ease, border-color 0.8s ease;
+  overflow-wrap: break-word;
 }
 
 .cv-item h4 {
@@ -582,7 +589,7 @@ section {
 
 .skills-list {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.25rem;
   width: 100%;
   list-style: none;
@@ -590,13 +597,13 @@ section {
   margin: 0;
 }
 
-
 .skills-list li {
   display: flex;
   align-items: center;
   justify-content: flex-start;
   text-align: left;
   gap: 10px;
+  min-width: 0;
   min-height: 82px;
   padding: 1rem 1.1rem;
   font-size: 0.92rem;
@@ -608,10 +615,12 @@ section {
   border-radius: 12px;
   box-shadow: var(--glass-shadow);
   transition: transform 0.2s ease, background 0.3s ease;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .skills-list li::before {
-  content: "\f0c3"; /* Font Awesome Erlenmeyer-Kolben (fa-flask) */
+  content: "\f0c3";
   font-family: "Font Awesome 6 Free";
   font-weight: 900;
   color: var(--primary);
@@ -642,7 +651,7 @@ section {
   border: none;
   border-radius: 999px;
   cursor: pointer;
-  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.32);
+  box-shadow: 0 6px 20px rgba(94, 54, 163, 0.32);
   transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -650,7 +659,7 @@ section {
   background: var(--primary-dark);
   text-decoration: none;
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.4);
+  box-shadow: 0 10px 24px rgba(94, 54, 163, 0.4);
 }
 
 /* ==========================================================================
@@ -660,12 +669,13 @@ section {
   max-width: 960px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1fr 1.25fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
   gap: 32px;
   align-items: start;
 }
 
 .contact-info {
+  min-width: 0;
   padding: 26px;
   background: var(--glass-bg);
   backdrop-filter: blur(14px);
@@ -681,10 +691,13 @@ section {
 }
 
 .contact-image {
-  border-radius: 12px;
+  border-radius: 50%;
+  border: 4px solid var(--primary);
+  box-shadow: 0 8px 24px rgba(94, 54, 163, 0.28);
+  object-fit: cover;
+  aspect-ratio: 1 / 1;
   max-width: 100%;
   height: auto;
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
   margin-bottom: 8px;
 }
 
@@ -705,14 +718,6 @@ section {
   color: var(--primary);
   width: 18px;
   text-align: center;
-}
-
-.contact-image {
-  border-radius: 50%;
-  border: 4px solid var(--primary);
-  box-shadow: 0 8px 24px rgba(94, 54, 163, 0.28);
-  object-fit: cover;
-  aspect-ratio: 1 / 1;
 }
 
 .social-links {
@@ -742,6 +747,7 @@ section {
 }
 
 .contact-form {
+  min-width: 0;
   padding: 28px 30px;
   background: var(--glass-bg);
   backdrop-filter: blur(14px);
@@ -780,7 +786,7 @@ section {
 .form-group textarea:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+  box-shadow: 0 0 0 3px rgba(94, 54, 163, 0.18);
 }
 
 /* ==========================================================================
@@ -798,22 +804,15 @@ footer {
 }
 
 /* ==========================================================================
-   Responsive Design
+   Responsive Design (Correct Cascade Order!)
    ========================================================================== */
-@media (max-width: 960px) {
+@media (max-width: 992px) {
   .projects-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
 
-@media (max-width: 576px) {
   .skills-list {
-    gap: 0.75rem;
-  }
-  .skills-list li {
-    padding: 0.85rem 0.9rem;
-    font-size: 0.84rem;
-    min-height: 76px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -861,11 +860,31 @@ footer {
   }
 
   .projects-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .contact-content {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .cv-item {
+    padding: 18px 18px;
+  }
+
+  .skills-list {
+    gap: 0.75rem;
+  }
+
+  .skills-list li {
+    padding: 0.85rem 0.8rem;
+    font-size: 0.84rem;
+    min-height: 76px;
   }
 }
 
