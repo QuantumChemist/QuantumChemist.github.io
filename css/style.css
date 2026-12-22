@@ -513,7 +513,7 @@ section {
    Curriculum Vitae Section
    ========================================================================== */
 .cv-content {
-  max-width: 900px;
+  width: 100%;
   margin: 0 auto;
   display: grid;
   gap: 32px;
@@ -581,7 +581,17 @@ section {
   text-align: center;
   min-height: 115px;
   padding: 1.25rem 1rem;
+  font-size: 0.94rem;
+  font-weight: 600;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  box-shadow: var(--glass-shadow);
+  transition: transform 0.2s ease, background 0.3s ease;
 }
+
 
 .skills-list li:hover {
   transform: translateY(-2px);
