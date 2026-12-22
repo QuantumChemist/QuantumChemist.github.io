@@ -67,7 +67,7 @@ body {
   line-height: 1.65;
   color: var(--text-main);
   background-color: var(--sky-bg);
-  transition: background-color 2s ease, color 0.8s ease;
+  transition: background-color 3s ease, color 1.2s ease;
   overflow-x: clip;
   max-width: 100%;
 }
@@ -110,7 +110,7 @@ body::before {
   height: 100lvh;
   z-index: -4;
   opacity: var(--clouds-back-opacity);
-  transition: opacity 60s ease, filter 2s ease;
+  transition: filter 3s ease, opacity 3s ease;
   pointer-events: none;
   transform-origin: 0 50%;
   background: url("https://quantumchemist.de/The-Homologous-Month-Series/assets/images/clouds.jpg") 0 0 / 50% 100% repeat-x;
