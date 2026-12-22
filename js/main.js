@@ -104,10 +104,11 @@ function updateSkyByTimeOfDay() {
 
 // Himmel sofort starten, damit beim Laden nichts aufblitzt
 updateSkyByTimeOfDay();
-setInterval(updateSkyByTimeOfDay, 60 * 1000);
+setInterval(updateSkyByTimeOfDay, 15 * 1000);
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) updateSkyByTimeOfDay();
 });
+window.addEventListener("focus", updateSkyByTimeOfDay);
 
 document.addEventListener('DOMContentLoaded', function() {
   const yearElement = document.getElementById('current-year');
