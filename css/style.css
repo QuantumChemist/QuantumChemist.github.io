@@ -904,11 +904,31 @@ footer {
   }
 }
 
-/* Accessibility */
+/* Barrierefreiheit & Performance-Fallback für reduzierte Bewegung / schwache GPUs */
 @media (prefers-reduced-motion: reduce) {
   body::before,
   .sky-layer::before,
   .sky-layer::after {
-    animation: none;
+    animation: none !important;
+    will-change: auto !important;
+  }
+
+  /* Reduziert das riesige 200vw-Layer auf normale Bildschirmbreite für bessere CPU-Performance */
+  body::before,
+  .sky-layer::before,
+  .sky-layer::after {
+    width: 100vw !important;
+    background-size: cover !important;
+  }
+
+  /* Sanftere Übergänge statt mehrsekündiger Animationen */
+  body,
+  body::before,
+  .sky-layer::before,
+  .sky-layer::after,
+  .glass-card,
+  .bento-card,
+  .skill-chip {
+    transition-duration: 0.2s !important;
   }
 }
