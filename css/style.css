@@ -3,7 +3,19 @@
    Adaptive Frosted Glass UI + Astronomical Sky (Clouds, Seasons, Night Stars)
    ========================================================================== */
 
-:root {
+@property --sky-tint-top {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(92, 128, 186, 0.18);
+}
+
+@property --sky-tint-bottom {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(72, 102, 156, 0.24);
+}
+
+   :root {
   /* Core Brand & Typography */
   --primary: #5e36a3;
   --primary-dark: #472481;
@@ -67,7 +79,11 @@ body {
   line-height: 1.65;
   color: var(--text-main);
   background-color: var(--sky-bg);
-  transition: background-color 3s ease, color 1.2s ease;
+  transition:
+    background-color 3s ease,
+    --sky-tint-top 3s ease,
+    --sky-tint-bottom 3s ease,
+    color 1.2s ease;
   overflow-x: clip;
   max-width: 100%;
 }
