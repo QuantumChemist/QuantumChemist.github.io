@@ -1,4 +1,6 @@
-// Astronomischer Tag-Nacht- & Jahreszeiten-Himmel (ohne Triforce & ohne Audio)
+// Astronomischer Tag-Nacht- & Jahreszeiten-Himmel (inkl. Live- & Simulations-Steuerung)
+let skyIsLive = true;
+
 function getCoordsFromTimezone(date) {
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
   const tzCoords = {
@@ -39,18 +41,17 @@ function getSunTimes(date, lat, lon) {
   return { sunrise: solarNoon - H, sunset: solarNoon + H };
 }
 
-function updateSkyByTimeOfDay() {
-  const now = new Date();
-  const nowHour = now.getHours() + now.getMinutes() / 60;
-  const [lat, lon] = getCoordsFromTimezone(now);
-  const { sunrise, sunset } = getSunTimes(now, lat, lon);
+function updateSkyByTimeOfDay(targetDate = new Date()) {
+  const nowHour = targetDate.getHours() + targetDate.getMinutes() / 60;
+  const [lat, lon] = getCoordsFromTimezone(targetDate);
+  const { sunrise, sunset } = getSunTimes(targetDate, lat, lon);
   const root = document.documentElement.style;
 
   const showStars = nowHour >= sunset + 0.75 || nowHour < sunrise - 0.75;
   root.setProperty("--stars-opacity", showStars ? "0.9" : "0");
 
-  const startOfYear = new Date(now.getFullYear(), 0, 0);
-  const dayOfYear = Math.floor((now - startOfYear) / 86400000);
+  const startOfYear = new Date(targetDate.getFullYear(), 0, 0);
+  const dayOfYear = Math.floor((targetDate - startOfYear) / 86400000);
   const hemiSign = lat >= 0 ? 1 : -1;
   const summerFactor = 0.5 + 0.5 * hemiSign * Math.cos(((dayOfYear - 172) / 365) * 2 * Math.PI);
 
@@ -102,13 +103,82 @@ function updateSkyByTimeOfDay() {
   document.body.classList.toggle("night-mode", isNight);
 }
 
-// Himmel sofort starten, damit beim Laden nichts aufblitzt
-updateSkyByTimeOfDay();
-setInterval(updateSkyByTimeOfDay, 15 * 1000);
+// Himmel sofort starten
+updateSkyByTimeOfDay(new Date());
+setInterval(() => {
+  if (skyIsLive) updateSkyByTimeOfDay(new Date());
+}, 15 * 1000);
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) updateSkyByTimeOfDay();
+  if (!document.hidden && skyIsLive) updateSkyByTimeOfDay(new Date());
 });
-window.addEventListener("focus", updateSkyByTimeOfDay);
+window.addEventListener("focus", () => {
+  if (skyIsLive) updateSkyByTimeOfDay(new Date());
+});
+
+(() => {
+  const toggleBtn = document.getElementById('sky-toggle-btn');
+  const panel = document.getElementById('sky-controls');
+  const timeSlider = document.getElementById('sky-time-slider');
+  const daySlider = document.getElementById('sky-day-slider');
+  const timeLabel = document.getElementById('sky-time-label');
+  const dayLabel = document.getElementById('sky-day-label');
+  const liveBtn = document.getElementById('sky-live-btn');
+
+  if (!toggleBtn || !panel || !timeSlider || !daySlider) return;
+
+  toggleBtn.addEventListener('click', () => {
+    const open = panel.hasAttribute('hidden');
+    panel.toggleAttribute('hidden', !open);
+    toggleBtn.setAttribute('aria-expanded', String(open));
+  });
+
+  function applySkySimulation(dayOfYear, minutesOfDay) {
+    const hh = String(Math.floor(minutesOfDay / 60)).padStart(2, '0');
+    const mm = String(minutesOfDay % 60).padStart(2, '0');
+    timeLabel.textContent = `${hh}:${mm}`;
+
+    const simDate = new Date(
+      new Date().getFullYear(),
+      0,
+      dayOfYear,
+      Math.floor(minutesOfDay / 60),
+      minutesOfDay % 60
+    );
+    const shortDate = simDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    dayLabel.textContent = `${shortDate} (${dayOfYear})`;
+
+    // Direkt deine echte Himmels-Engine mit dem simulierten Datum aufrufen!
+    updateSkyByTimeOfDay(simDate);
+  }
+
+  function syncToRealTime() {
+    skyIsLive = true;
+    liveBtn.classList.add('is-live');
+    const now = new Date();
+    const startOfYear = new Date(now.getFullYear(), 0, 0);
+    const dayOfYear = Math.floor((now - startOfYear) / 86400000);
+    const minutes = now.getHours() * 60 + now.getMinutes();
+
+    daySlider.value = dayOfYear;
+    timeSlider.value = minutes;
+    applySkySimulation(dayOfYear, minutes);
+  }
+
+  [timeSlider, daySlider].forEach(slider => {
+    slider.addEventListener('input', () => {
+      skyIsLive = false;
+      liveBtn.classList.remove('is-live');
+      applySkySimulation(Number(daySlider.value), Number(timeSlider.value));
+    });
+  });
+
+  liveBtn.addEventListener('click', syncToRealTime);
+
+  syncToRealTime();
+  setInterval(() => {
+    if (skyIsLive) syncToRealTime();
+  }, 15000);
+})();
 
 document.addEventListener('DOMContentLoaded', function() {
   const yearElement = document.getElementById('current-year');
@@ -245,73 +315,3 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 });
-
-(() => {
-  const toggleBtn = document.getElementById('sky-toggle-btn');
-  const panel = document.getElementById('sky-controls');
-  const timeSlider = document.getElementById('sky-time-slider');
-  const daySlider = document.getElementById('sky-day-slider');
-  const timeLabel = document.getElementById('sky-time-label');
-  const dayLabel = document.getElementById('sky-day-label');
-  const liveBtn = document.getElementById('sky-live-btn');
-
-  let isLive = true;
-
-  // Toggle ein-/ausklappen
-  toggleBtn.addEventListener('click', () => {
-    const open = panel.hasAttribute('hidden');
-    panel.toggleAttribute('hidden', !open);
-    toggleBtn.setAttribute('aria-expanded', String(open));
-  });
-
-  // Sonnenhöhe (Elevation in Grad) für Berlin (52.52° N) aus Tag & Minute berechnen
-  function getSolarElevation(dayOfYear, minutesOfDay, lat = 52.52) {
-    const rad = Math.PI / 180;
-    const decl = 23.44 * Math.sin(((2 * Math.PI) / 365) * (dayOfYear - 81));
-    const hourAngle = ((minutesOfDay / 60) - 12) * 15;
-    const sinAlt =
-      Math.sin(lat * rad) * Math.sin(decl * rad) +
-      Math.cos(lat * rad) * Math.cos(decl * rad) * Math.cos(hourAngle * rad);
-    return Math.asin(Math.max(-1, Math.min(1, sinAlt))) / rad;
-  }
-
-  function applySkySimulation(dayOfYear, minutesOfDay) {
-    const hh = String(Math.floor(minutesOfDay / 60)).padStart(2, '0');
-    const mm = String(minutesOfDay % 60).padStart(2, '0');
-    timeLabel.textContent = `${hh}:${mm}`;
-
-    const date = new Date(new Date().getFullYear(), 0, dayOfYear, Math.floor(minutesOfDay / 60), minutesOfDay % 60);
-    const shortDate = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-    dayLabel.textContent = `${shortDate} (${dayOfYear})`;
-
-    const elevation = getSolarElevation(dayOfYear, minutesOfDay);
-    // Hier deine bestehende Render-Funktion mit (date, elevation) aufrufen:
-    // renderSkyFromElevation(elevation, date);
-  }
-
-  function syncToRealTime() {
-    isLive = true;
-    liveBtn.classList.add('is-live');
-    const now = new Date();
-    const startOfYear = new Date(now.getFullYear(), 0, 0);
-    const dayOfYear = Math.floor((now - startOfYear) / 86400000);
-    const minutes = now.getHours() * 60 + now.getMinutes();
-
-    daySlider.value = dayOfYear;
-    timeSlider.value = minutes;
-    applySkySimulation(dayOfYear, minutes);
-  }
-
-  [timeSlider, daySlider].forEach(slider => {
-    slider.addEventListener('input', () => {
-      isLive = false;
-      liveBtn.classList.remove('is-live');
-      applySkySimulation(Number(daySlider.value), Number(timeSlider.value));
-    });
-  });
-
-  liveBtn.addEventListener('click', syncToRealTime);
-
-  syncToRealTime();
-  setInterval(() => { if (isLive) syncToRealTime(); }, 30000);
-})();
