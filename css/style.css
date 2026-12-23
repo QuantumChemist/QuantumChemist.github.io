@@ -906,6 +906,124 @@ footer {
   }
 }
 
+/* === Sky Engine Controls (Bottom-Left Adaptive Glass UI) === */
+#sky-toggle-btn.sky-glass-btn {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 1000;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--primary);
+  font-size: 1.05rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--glass-shadow);
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+#sky-toggle-btn.sky-glass-btn:hover {
+  transform: translateY(-2px);
+  background: var(--glass-bg-hover);
+}
+
+#sky-controls.sky-glass-panel {
+  position: fixed;
+  left: 20px;
+  bottom: 74px;
+  z-index: 1000;
+  width: 260px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: var(--text-main);
+  font-family: 'Open Sans', 'Roboto', sans-serif;
+  font-size: 0.88rem;
+  text-align: left;
+  box-shadow: var(--glass-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#sky-controls.sky-glass-panel[hidden] {
+  display: none;
+}
+
+.sky-control-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sky-control-row label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.sky-control-row strong {
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.sky-control-row input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+#sky-live-btn.sky-live-btn {
+  margin-top: 2px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--input-border);
+  background: var(--input-bg);
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.82rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: all 0.2s ease;
+}
+
+#sky-live-btn.sky-live-btn:hover {
+  background: var(--glass-bg-hover);
+}
+
+#sky-live-btn.sky-live-btn.is-live {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary-dark);
+}
+
+.sky-live-btn .live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.sky-live-btn.is-live .live-dot {
+  background: #68d391;
+  box-shadow: 0 0 8px #68d391;
+}
+
 /* Barrierefreiheit & Performance-Fallback für reduzierte Bewegung / schwache GPUs */
 @media (prefers-reduced-motion: reduce) {
   body::before,
