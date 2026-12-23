@@ -16,4 +16,191 @@
     --cumming-pink: #d46a8a; /* Cummingtonite tribute */
     --bg-void: #0a0a0f;
     --panel-rgba: rgba(10, 10, 20, 0.85);
-    --glitch
+    --glitch-rgba: rgba(255, 0, 0, 0.15);
+    --static-noise: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.14'/%3E%3C/svg%3E");
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 2rem 1rem;
+    min-height: 100vh;
+    background:
+        var(--static-noise),
+        radial-gradient(circle at 15% 10%, var(--glitch-rgba), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(0, 100, 0, 0.35), transparent 45%),
+        var(--bg-void);
+    color: var(--snow-white);
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    line-height: 1.6;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* Schneefall */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, var(--snow-white), transparent),
+        radial-gradient(3px 3px at 130px 90px, rgba(255, 250, 250, 0.7), transparent),
+        radial-gradient(1.5px 1.5px at 70px 160px, var(--snow-white), transparent);
+    background-size: 200px 200px;
+    animation: snow 9s linear infinite;
+}
+
+/* Lichterkette */
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 14px;
+    z-index: 11;
+    background: radial-gradient(circle, var(--c, var(--glados-red)) 5px, transparent 6px) 0 0 / 40px 14px repeat-x;
+    animation: blink 1.2s steps(1) infinite;
+}
+
+/* !important schlägt die inline <font>-Attribute aus dem Template */
+h1, h1 font {
+    font-family: 'Creepster', cursive !important;
+    font-size: clamp(2.2rem, 8vw, 4.5rem) !important;
+    color: var(--glados-red) !important;
+    letter-spacing: 0.05em;
+    line-height: 1.15;
+}
+
+h1 {
+    margin: 1.5rem auto;
+    text-shadow: 3px 0 var(--bauble-blue), -3px 0 var(--toxic-green);
+    animation: glitch 3s infinite;
+}
+
+h2, h3 {
+    font-family: 'Permanent Marker', cursive;
+    color: var(--glados-yellow);
+    text-shadow: 2px 2px var(--tree-green);
+}
+
+h2::before { content: "\f7ad\00a0"; font-family: "Font Awesome 6 Free"; font-weight: 900; color: var(--bauble-blue); }
+
+p, ul, ol, blockquote, pre, table {
+    max-width: 46rem;
+    margin: 1.5rem auto;
+}
+
+p, ul, ol, blockquote, table {
+    padding: 1rem 1.5rem;
+    background: var(--panel-rgba);
+    border: 2px dashed var(--tree-green);
+    border-radius: 12px;
+}
+
+ul, ol { text-align: left; padding-left: 3rem; }
+li::marker { color: var(--glados-orange); }
+
+pre, code {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--toxic-green);
+    background: #000;
+}
+
+pre {
+    padding: 1rem;
+    overflow-x: auto;
+    text-align: left;
+    border-left: 4px solid var(--glados-orange);
+}
+
+a {
+    color: var(--bauble-blue);
+    text-underline-offset: 4px;
+    overflow-wrap: anywhere;
+}
+
+a:hover, a:focus-visible {
+    color: var(--glados-yellow);
+    background: var(--glitch-rgba);
+    outline: 2px solid var(--glados-red);
+}
+
+a[href*="Cummingtonite"] {
+    color: var(--cumming-pink);
+    font-weight: 700;
+    text-shadow: 0 0 8px var(--cumming-pink);
+}
+
+a[href*="github.com"]::before {
+    content: "\f09b\00a0";
+    font-family: "Font Awesome 6 Brands";
+}
+
+img {
+    max-width: 100%;
+    margin: 0.75rem;
+    vertical-align: middle;
+    border: 4px solid var(--glados-orange);
+    box-shadow: 0 0 20px var(--glados-red), 0 0 40px var(--tree-green);
+    transition: transform 0.4s;
+}
+
+img:hover { transform: rotate(8deg) scale(1.08); }
+
+img[src*="OpenGLaDOS"] {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    border-color: var(--glados-yellow);
+}
+
+marquee {
+    margin: 2rem 0;
+    padding: 0.75rem 0;
+    background: repeating-linear-gradient(45deg, #900 0 20px, var(--tree-green) 20px 40px);
+    border-block: 3px solid var(--snow-white);
+}
+
+marquee font {
+    font-family: 'Permanent Marker', cursive !important;
+    text-shadow: 3px 3px #000;
+}
+
+footer {
+    margin-top: 3rem;
+    border-top: 2px solid var(--glados-red);
+    color: var(--toxic-green);
+    font-size: 0.85rem;
+}
+
+footer p { background: none; border: 0; }
+
+@keyframes snow {
+    to { background-position: 0 200px, 0 200px, 0 200px; }
+}
+
+@keyframes blink {
+    0%   { filter: hue-rotate(0deg); }
+    33%  { filter: hue-rotate(120deg); }
+    66%  { filter: hue-rotate(200deg); }
+}
+
+@keyframes glitch {
+    0%, 92%, 100% { transform: none; }
+    94% { transform: translate(-4px, 2px) skewX(8deg); }
+    96% { transform: translate(4px, -2px) skewX(-8deg); }
+}
+
+@media (max-width: 600px) {
+    p, ul, ol, blockquote { padding-inline: 1rem; }
+    ul, ol { padding-left: 2.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
