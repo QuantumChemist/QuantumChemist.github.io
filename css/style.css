@@ -255,12 +255,12 @@ body::after {
 
 @keyframes qc-clouds-breathe {
   0%, 100% { scale: 1; }
-  50%      { scale: 2.05; }
+  50%      { scale: 1.15; }
 }
 
 @keyframes qc-clouds-breathe-fg {
   0%, 100% { scale: 1; }
-  50%      { scale: 2.1; }
+  50%      { scale: 1.35; }
 }
 
 
