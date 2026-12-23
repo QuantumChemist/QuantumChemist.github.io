@@ -1,0 +1,162 @@
+body {
+  margin: 0;
+  padding: 1rem;
+  background: #050505;
+  color: #0f0;
+  font-family: 'Courier New', Courier, monospace;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+header.chaos-header {
+  border: 6px dashed #f0f;
+  padding: 1rem;
+  text-align: center;
+  background: rgba(255, 0, 255, 0.1);
+  box-shadow: 0 0 20px #f0f;
+  animation: headerPulse 2s infinite alternate;
+}
+
+h1 {
+  margin: 0;
+  color: #0ff;
+  text-shadow: 4px 4px #f0f;
+  font-size: clamp(2rem, 9vw, 4.5rem);
+}
+
+main.chaos-main {
+  max-width: 900px;
+  margin: 1rem auto;
+}
+
+.festive-marquee {
+  background: #ff0;
+  color: #000;
+  font-weight: bold;
+  padding: 0.6rem;
+  margin-bottom: 1.5rem;
+  font-size: clamp(1rem, 5vw, 1.6rem);
+  border: 5px double #f00;
+  animation: marqueeChaos 0.15s infinite alternate;
+}
+
+.image-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.glitch-img {
+  width: clamp(150px, 30vw, 320px);
+  border: 5px solid #0ff;
+  animation: glitch 0.25s infinite;
+  box-shadow: 0 0 20px #0ff;
+}
+
+.random-img {
+  width: clamp(100px, 25vw, 220px);
+  transform: rotate(12deg);
+  border: 5px solid #ff0;
+  animation: float 3s ease-in-out infinite;
+}
+
+.large-img {
+  width: clamp(200px, 60vw, 650px);
+  transform: rotate(-8deg);
+  border: 5px solid #f0f;
+  animation: float 4s ease-in-out infinite reverse;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+}
+
+.links a {
+  color: #0ff;
+  text-decoration: none;
+  border: 4px solid #f0f;
+  padding: 0.9rem 1.8rem;
+  font-weight: bold;
+  transition: all 0.15s;
+}
+
+.links a:hover {
+  background: #f0f;
+  color: #000;
+  transform: scale(1.15) rotate(-2deg);
+  box-shadow: 0 0 25px #0ff;
+}
+
+footer {
+  text-align: center;
+  margin-top: 2.5rem;
+  font-size: 0.9rem;
+  color: #666;
+  border-top: 3px dashed #444;
+  padding-top: 1rem;
+}
+
+span#jst {
+  color: #0f0;
+  font-weight: bold;
+  animation: blink 1s infinite;
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-4px, 4px); }
+  40% { transform: translate(4px, -4px); }
+  60% { transform: translate(-4px, -4px); }
+  80% { transform: translate(4px, 4px); }
+  100% { transform: translate(0); }
+}
+
+@keyframes headerPulse {
+  0% { box-shadow: 0 0 15px #f0f; border-color: #f0f; }
+  100% { box-shadow: 0 0 35px #0ff; border-color: #0ff; }
+}
+
+@keyframes marqueeChaos {
+  0% { transform: scale(1); background: #ff0; }
+  100% { transform: scale(1.02); background: #f0f; }
+}
+
+@keyframes float {
+  0% { transform: translateY(0) rotate(12deg); }
+  50% { transform: translateY(-15px) rotate(12deg); }
+  100% { transform: translateY(0) rotate(12deg); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 0.6rem;
+  }
+  .image-gallery {
+    flex-direction: column;
+    align-items: center;
+  }
+  .festive-marquee {
+    font-size: 1rem;
+    padding: 0.4rem;
+  }
+  .links a {
+    width: 90%;
+    text-align: center;
+  }
+}
