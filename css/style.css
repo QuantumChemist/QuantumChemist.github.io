@@ -313,7 +313,7 @@ nav {
 }
 
 .logo::before {
-  content: "\f0c3";
+  content: "\f120";
   font-family: "Font Awesome 6 Free";
   font-weight: 900;
   font-size: 1.1rem;
@@ -635,14 +635,16 @@ section {
   word-break: break-word;
 }
 
+/* Optionales Skill-Icon (aktuell deaktiviert für einen ruhigeren, reinen Tech-Look):
 .skills-list li::before {
-  content: "\f0c3";
+  content: "\f0c3"; 
   font-family: "Font Awesome 6 Free";
   font-weight: 900;
   color: var(--primary);
   font-size: 1rem;
   flex-shrink: 0;
 }
+*/
 
 .skills-list li:hover {
   transform: translateY(-2px);
