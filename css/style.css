@@ -312,6 +312,7 @@ nav {
   letter-spacing: -0.01em;
 }
 
+/* Vorheriges statisches Logo-Icon (ersetzt durch interaktiven #sky-toggle-btn):
 .logo::before {
   content: "\f6ff";
   font-family: "Font Awesome 6 Free";
@@ -319,6 +320,7 @@ nav {
   font-size: 1.1rem;
   color: var(--primary);
 }
+*/
 
 .menu {
   display: flex;

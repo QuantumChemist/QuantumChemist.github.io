@@ -205,7 +205,12 @@
     <header>
         <div class="container">
             <nav>
-                <div class="logo">Dr. Christina Ertural</div>
+                <div class="logo">
+                    <button id="sky-toggle-btn" class="logo-sky-toggle" type="button" aria-expanded="false" aria-controls="sky-controls" title="Sky Engine Controls">
+                        <i class="fas fa-sliders"></i>
+                    </button>
+                    <span>Dr. Christina Ertural</span>
+                </div>
                 <div class="mobile-menu-toggle">
                     <i class="fas fa-bars"></i>
                 </div>
@@ -213,13 +218,26 @@
                     <li><a class="primary" href="#presentation">About Me</a></li>
                     <li><a class="primary" href="#projects">Projects</a></li>
                     <li><a class="primary" href="#cv">CV</a></li>
-                    <li><a class="primary" href="https://www.linkedin.com/in/christina-ertural/details/experience/">Experience</a></li>
+                    <li><a class="primary" href="https://linkedin.com">Experience</a></li>
                     <li><a class="primary" href="#contact">Contact</a></li>
                 </ul>
             </nav>
             <a href="/wp-admin/" aria-hidden="true" tabindex="-1" style="opacity:0.01;font-size:1px;position:absolute;left:-9999px;">&nbsp;</a>
         </div>
     </header>
+    <aside id="sky-controls" class="sky-glass-panel" hidden>
+    <div class="sky-control-row">
+        <label for="sky-time-slider">Time: <strong id="sky-time-label">15:24</strong></label>
+        <input type="range" id="sky-time-slider" min="0" max="1439" value="924">
+    </div>
+    <div class="sky-control-row">
+        <label for="sky-day-slider">Day of Year: <strong id="sky-day-label">Dec 23 (357)</strong></label>
+        <input type="range" id="sky-day-slider" min="1" max="365" value="357">
+    </div>
+    <button id="sky-live-btn" class="sky-live-btn is-live" type="button">
+        <span class="live-dot"></span> Real-Time
+    </button>
+    </aside>
     <section id="hero">
         <div class="container">
             <div class="hero-content">
@@ -488,24 +506,6 @@
         <div class="container">
             <p>&copy; <span id="current-year">2027</span> Christina Ertural - All Rights Reserved | <a class="secondary" href="https://github.com/QuantumChemist" target="_blank" rel="noopener noreferrer">QuantumChemist</a> | <a class="secondary" href="https://www.quantumchemist.de/impressum" target="_blank" rel="noopener noreferrer">Impressum</a></p>
         </div>
-        <!-- Sky Simulation Toggle & Panel -->
-        <button id="sky-toggle-btn" class="sky-glass-btn" aria-expanded="false" aria-controls="sky-controls" title="Sky Engine Controls">
-        <i class="fas fa-sliders"></i>
-        </button>
-
-        <aside id="sky-controls" class="sky-glass-panel" hidden>
-        <div class="sky-control-row">
-            <label for="sky-time-slider">Time: <strong id="sky-time-label">15:24</strong></label>
-            <input type="range" id="sky-time-slider" min="0" max="1439" value="924">
-        </div>
-        <div class="sky-control-row">
-            <label for="sky-day-slider">Day of Year: <strong id="sky-day-label">Dec 23 (357)</strong></label>
-            <input type="range" id="sky-day-slider" min="1" max="365" value="357">
-        </div>
-        <button id="sky-live-btn" class="sky-live-btn is-live" type="button">
-            <span class="live-dot"></span> Real-Time
-        </button>
-        </aside>
     </footer>
     <script src="js/main.js"></script>
 </body>
