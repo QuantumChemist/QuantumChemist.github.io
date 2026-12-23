@@ -1022,6 +1022,25 @@ footer {
   box-shadow: 0 0 8px #68d391;
 }
 
+/* Blaues Mobile-Tap-Highlight & Standard-Focus-Blau im Sky-Panel deaktivieren */
+#sky-toggle-btn,
+#sky-controls,
+#sky-controls * {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#sky-toggle-btn:focus,
+#sky-controls input[type="range"]:focus,
+#sky-live-btn:focus {
+  outline: none;
+}
+
+#sky-toggle-btn:focus-visible, #sky-live-btn:focus-visible { 
+  outline: 2px solid var(--primary); outline-offset: 2px; 
+}
+
 /* Barrierefreiheit & Performance-Fallback für reduzierte Bewegung / schwache GPUs */
 @media (prefers-reduced-motion: reduce) {
   body::before,
