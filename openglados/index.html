@@ -15,9 +15,77 @@
   --bg: #0a0a0f;
   --fg: #e8e8f0;
   --accent: #ff006e;
-  --accent
+  --accent-dim: rgba(255, 0, 110, 0.3);
+  --panel: rgba(18, 18, 28, 0.9);
+  --border: #2a2a3a;
+  --glitch: #ff006e;
+  --toxic: #39ff14;
+  --cumming-pink: #d46a8a;
+  --warning: #ff6600;
+}
+</style>
+</head>
+<body>
+<div class="terminal-container">
+  <header class="glados-header">
+    <div class="header-glitch" data-text="OpenGLaDOS">OpenGLaDOS</div>
+    <p><i class="fa-solid fa-flask"></i> Open Genetic Lifeform and Disk Operating System<br>
+    OpenScience Enrichment Center, Christmas Chaos Edition <i class="fa-solid fa-snowflake"></i></p>
+  </header>
+
+  <main>
+    <img src="https://raw.githubusercontent.com/QuantumChemist/OpenGLaDOS/refs/heads/main/utils/OpenGLaDOS.png" alt="OpenGLaDOS pfp">
+
+    <marquee behavior="scroll" direction="left" scrollamount="10">
+      <font face="impact" size="6" color="#ffff00">OpenGLaDOS: WHERE SCIENCE AND CHAOS MEET &#127876; THE CAKE IS A CHRISTMAS COOKIE</font>
+    </marquee>
+
+    <h2>Test subject briefing</h2>
+    <p>Welcome, test subject. The holidays have been scheduled for maximum scientific yield. Any joy you experience will be recorded and peer reviewed.</p>
+
+    <h2>Current research interests</h2>
+    <ul>
+      <li>Solid-state chemistry, because crystals never talk back.</li>
+      <li>Quantum chemistry, where your present is both socks and not socks.</li>
+      <li>My favourite mineral, <a href="https://en.wikipedia.org/wiki/Cummingtonite">Cummingtonite</a>. Laugh and you go back into testing.</li>
+    </ul>
+
+    <h2>Festive specimens</h2>
+    <img src="https://picsum.photos/200/300" alt="Random Image 0" width="200" height="200" style="border-radius: 50%">
+    <img src="https://picsum.photos/600/700" alt="Random Image 7" width="200" height="200" style="border-radius: 50%">
+
+    <h2>Inspect my source code</h2>
+    <p><a href="https://github.com/QuantumChemist/OpenGLaDOS">QuantumChemist/OpenGLaDOS</a></p>
+  </main>
+
+  <footer>
+    <p>Server time (JST): <span id="jst">calculating…</span><br>
+    &copy; <span id="year">2026</span> OpenGLaDOS. All rights reserved.</p>
+  </footer>
+</div>
+
+<!-- Lädt dein styles.css, ohne den Head zu ändern -->
+<link rel="stylesheet" href="styles.css">
+<style>
+.terminal-container { max-width: 56rem; margin: 0 auto; }
+.header-glitch {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.2rem, 10vw, 5rem);
+  color: var(--accent);
+  text-shadow: 3px 0 #00ffff, -3px 0 var(--toxic);
+  animation: glitch 3s infinite;
+}
+</style>
+<script>
+function tick() {
+  const now = new Date();
+  const zone = { timeZone: 'Asia/Tokyo' };
+  document.getElementById('jst').textContent = now.toLocaleString('en-GB', zone);
+  document.getElementById('year').textContent = now.toLocaleString('en-GB', { ...zone, year: 'numeric' });
+}
+tick();
+setInterval(tick, 1000);
+</script>
 </body>
-<footer>
-<p>© 2025 OpenGLaDOS. All rights reserved.</p>
-</footer>
 </html>
