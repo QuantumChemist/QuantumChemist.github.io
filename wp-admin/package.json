@@ -12,12 +12,12 @@
     "api": "node server.js"
   },
   "dependencies": {
-    "next": "13.4.19",
+    "next": "15.5.29",
     "react": "18.2.0",
     "react-dom": "18.2.0",
     "@prisma/client": "5.6.0",
-    "next-auth": "4.24.5",
-    "axios": "1.6.0"
+    "next-auth": "4.24.15",
+    "axios": "1.21.0"
   },
   "devDependencies": {
     "typescript": "5.2.2",
