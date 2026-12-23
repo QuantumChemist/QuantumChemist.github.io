@@ -128,7 +128,7 @@ body::before {
   opacity: var(--clouds-back-opacity);
   transition: filter 3s ease, opacity 3s ease;
   pointer-events: none;
-  transform-origin: 0 50%;
+  transform-origin: 50% 50%;
   background: url("https://quantumchemist.de/The-Homologous-Month-Series/assets/images/clouds.jpg") 0 0 / 50% 100% repeat-x;
   filter: var(--sky-filter);
   animation:
@@ -169,7 +169,7 @@ body::after {
   opacity: var(--clouds-front-opacity);
   transition: opacity 60s ease, filter 2s ease;
   pointer-events: none;
-  transform-origin: 0 50%;
+  transform-origin: 50% 50%;
   background: url("https://quantumchemist.de/The-Homologous-Month-Series/assets/images/clouds-fg.png") 0 0 / 50% 100% repeat-x;
   filter: var(--sky-filter);
   animation:
@@ -254,20 +254,15 @@ body::after {
 }
 
 @keyframes qc-clouds-breathe {
-  0%   { scale: 1; }
-  25%  { scale: 1.028; }
-  55%  { scale: 1.01; }
-  80%  { scale: 1.035; }
-  100% { scale: 1; }
+  0%, 100% { scale: 1; }
+  50%      { scale: 1.05; }
 }
 
 @keyframes qc-clouds-breathe-fg {
-  0%   { scale: 1; }
-  30%  { scale: 1.035; }
-  62%  { scale: 1.012; }
-  85%  { scale: 1.025; }
-  100% { scale: 1; }
+  0%, 100% { scale: 1; }
+  50%      { scale: 1.1; }
 }
+
 
 @keyframes qc-stars-sparkle {
   0%   { -webkit-mask-position: 0% 0%, 100% 60%, 30% 90%; mask-position: 0% 0%, 100% 60%, 30% 90%; }
