@@ -908,21 +908,18 @@ footer {
   }
 }
 
-/* === Sky Engine Controls (Bottom-Left Adaptive Glass UI) === */
-#sky-toggle-btn.sky-glass-btn {
-  position: fixed;
-  left: 20px;
-  bottom: 20px;
-  z-index: 1000;
-  width: 44px;
-  height: 44px;
+/* === Sky Engine Controls (Top-Left Navbar Adaptive Glass UI) === */
+#sky-toggle-btn.logo-sky-toggle {
+  width: 34px;
+  height: 34px;
+  margin-right: 8px;
   border-radius: 50%;
   border: 1px solid var(--glass-border);
   background: var(--glass-bg);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: var(--primary);
-  font-size: 1.05rem;
+  font-size: 0.9rem;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -931,15 +928,16 @@ footer {
   transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 
-#sky-toggle-btn.sky-glass-btn:hover {
-  transform: translateY(-2px);
+#sky-toggle-btn.logo-sky-toggle:hover,
+#sky-toggle-btn.logo-sky-toggle[aria-expanded="true"] {
+  transform: scale(1.08);
   background: var(--glass-bg-hover);
 }
 
 #sky-controls.sky-glass-panel {
   position: fixed;
-  left: 20px;
-  bottom: 74px;
+  top: 76px;
+  left: 24px;
   z-index: 1000;
   width: 260px;
   padding: 16px 18px;
