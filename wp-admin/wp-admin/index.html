@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+	<meta charset="utf-8" />
+	<title>Dashboard ‹ Fox3000foxy — WordPress</title>
+	<meta name="robots" content="noindex, nofollow" />
+</head>
+<body class="wp-admin">
+	<div id="wpwrap">
+		<div id="adminmenumain" role="navigation">
+			<div id="adminmenu">
+				<div class="wp-menu-name">Dashboard</div>
+				<div class="wp-menu-name">Posts</div>
+				<div class="wp-menu-name">Media</div>
+				<div class="wp-menu-name">Plugins</div>
+				<div class="wp-menu-name">Users</div>
+				<div class="wp-menu-name">Tools</div>
+				<div class="wp-menu-name">Settings</div>
+			</div>
+		</div>
+		<div id="wpcontent">
+			<h1>Dashboard</h1>
+			<p>Welcome to Fox3000foxy's WordPress admin panel.</p>
+			<div class="welcome-panel">
+				<h2>Welcome to WordPress 5.9.3!</h2>
+				<p>There is a new version of WordPress available. Please update now.</p>
+			</div>
+			<div id="dashboard-widgets">
+				<div class="postbox">
+					<h2>At a Glance</h2>
+					<p>5 Posts · 2 Pages · 3 Comments · WordPress 5.9.3 running "fox3k" theme.</p>
+				</div>
+				<div class="postbox">
+					<h2>Recent Comments</h2>
+					<p>admin said: "<a href="/wp-admin/about.php#egg">please fix the login page</a>"</p>
+				</div>
+			<div class="postbox">
+				<h2>Internal Routes</h2>
+				<p>WordPress is exposing internal routes. <a href="/wp-admin/internal-sitemap.xml">View internal sitemap</a></p>
+			</div>
+			<div class="postbox">
+				<h2>Quick Links</h2>
+				<ul>
+					<li><a href="/server-status/">Apache Server Status</a></li>
+					<li><a href="/server-info/">Server Info</a></li>
+					<li><a href="/phpinfo.php">PHP Info</a></li>
+					<li><a href="/phpmyadmin/">phpMyAdmin</a></li>
+					<li><a href="/wp-content/uploads/fox3k_backup.sql">Database Backup</a></li>
+					<li><a href="/backups/fox3000foxy_backup_20250117.zip">Full Site Backup</a></li>
+				</ul>
+			</div>
+			</div>
+			<form method="post" action="/wp-admin/admin-ajax.php">
+				<input type="hidden" name="action" value="wug_sync" />
+				<button type="submit">Run scheduled update</button>
+			</form>
+		</div>
+	</div>
+</body>
+</html>
