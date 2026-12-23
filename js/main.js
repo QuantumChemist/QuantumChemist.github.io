@@ -245,3 +245,73 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 });
+
+(() => {
+  const toggleBtn = document.getElementById('sky-toggle-btn');
+  const panel = document.getElementById('sky-controls');
+  const timeSlider = document.getElementById('sky-time-slider');
+  const daySlider = document.getElementById('sky-day-slider');
+  const timeLabel = document.getElementById('sky-time-label');
+  const dayLabel = document.getElementById('sky-day-label');
+  const liveBtn = document.getElementById('sky-live-btn');
+
+  let isLive = true;
+
+  // Toggle ein-/ausklappen
+  toggleBtn.addEventListener('click', () => {
+    const open = panel.hasAttribute('hidden');
+    panel.toggleAttribute('hidden', !open);
+    toggleBtn.setAttribute('aria-expanded', String(open));
+  });
+
+  // Sonnenhöhe (Elevation in Grad) für Berlin (52.52° N) aus Tag & Minute berechnen
+  function getSolarElevation(dayOfYear, minutesOfDay, lat = 52.52) {
+    const rad = Math.PI / 180;
+    const decl = 23.44 * Math.sin(((2 * Math.PI) / 365) * (dayOfYear - 81));
+    const hourAngle = ((minutesOfDay / 60) - 12) * 15;
+    const sinAlt =
+      Math.sin(lat * rad) * Math.sin(decl * rad) +
+      Math.cos(lat * rad) * Math.cos(decl * rad) * Math.cos(hourAngle * rad);
+    return Math.asin(Math.max(-1, Math.min(1, sinAlt))) / rad;
+  }
+
+  function applySkySimulation(dayOfYear, minutesOfDay) {
+    const hh = String(Math.floor(minutesOfDay / 60)).padStart(2, '0');
+    const mm = String(minutesOfDay % 60).padStart(2, '0');
+    timeLabel.textContent = `${hh}:${mm}`;
+
+    const date = new Date(new Date().getFullYear(), 0, dayOfYear, Math.floor(minutesOfDay / 60), minutesOfDay % 60);
+    const shortDate = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    dayLabel.textContent = `${shortDate} (${dayOfYear})`;
+
+    const elevation = getSolarElevation(dayOfYear, minutesOfDay);
+    // Hier deine bestehende Render-Funktion mit (date, elevation) aufrufen:
+    // renderSkyFromElevation(elevation, date);
+  }
+
+  function syncToRealTime() {
+    isLive = true;
+    liveBtn.classList.add('is-live');
+    const now = new Date();
+    const startOfYear = new Date(now.getFullYear(), 0, 0);
+    const dayOfYear = Math.floor((now - startOfYear) / 86400000);
+    const minutes = now.getHours() * 60 + now.getMinutes();
+
+    daySlider.value = dayOfYear;
+    timeSlider.value = minutes;
+    applySkySimulation(dayOfYear, minutes);
+  }
+
+  [timeSlider, daySlider].forEach(slider => {
+    slider.addEventListener('input', () => {
+      isLive = false;
+      liveBtn.classList.remove('is-live');
+      applySkySimulation(Number(daySlider.value), Number(timeSlider.value));
+    });
+  });
+
+  liveBtn.addEventListener('click', syncToRealTime);
+
+  syncToRealTime();
+  setInterval(() => { if (isLive) syncToRealTime(); }, 30000);
+})();
