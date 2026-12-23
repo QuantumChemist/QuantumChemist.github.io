@@ -1,24 +1,19 @@
-/* OpenGLaDOS Stylesheet v4.0.1 - "Neurotoxin Edition" */
+/* OpenGLaDOS styles.css - Christmas Chaos Edition */
 /* Source: https://github.com/QuantumChemist/OpenGLaDOS */
-/* Running on JST (UTC+9) - Server located in Japan. Probably monitoring your mouse movements. */
+/* Running on JST (UTC+9). Try to keep up. */
 
 @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css');
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Creepster&family=Nosifer&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Creepster&family=Permanent+Marker&display=swap');
 
 :root {
+    --glados-red: #ff0000;
+    --glados-yellow: #ffff00;
+    --glados-orange: #ff6600;
+    --snow-white: #fffafa;
+    --tree-green: #006400;
+    --bauble-blue: #00ffff;
+    --toxic-green: #39ff14;
+    --cumming-pink: #d46a8a; /* Cummingtonite tribute */
     --bg-void: #0a0a0f;
-    --panel-bg: rgba(15, 15, 25, 0.9);
-    --border-glitch: #ff006e;
-    --text-primary: #e0ffe0;
-    --text-warning: #ffbe0b;
-    --text-danger: #ff006e;
-    --accent-cyan: #00f5d4;
-    --accent-magenta: #ff006e;
-    --accent-lime: #bfff00;
-    --cummingtonite: #8b7d6b; /* My favorite mineral. Look it up. */
-    --glitch-speed: 0.3s;
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { font-size: 1rem; }
+    --panel-rgba: rgba(10, 10, 20, 0.85);
+    --glitch
