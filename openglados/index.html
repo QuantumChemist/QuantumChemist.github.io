@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenGLaDOS - Chaotic Quantum Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header class="chaos-header">
+        <h1><i class="fas fa-flask"></i> OpenGLaDOS</h1>
+    </header>
+    <main class="chaos-main">
+        <marquee class="festive-marquee">CHRISTMAS CHEMISTRY: SOLID-STATE & QUANTUM CHEMISTRY YULETIDE <i class="fas fa-snowflake"></i></marquee>
+        <div class="image-gallery">
+            <img src="https://raw.githubusercontent.com/QuantumChemist/OpenGLaDOS/refs/heads/main/utils/OpenGLaDOS.png" alt="OpenGLaDOS" class="glitch-img">
+            <img src="https://picsum.photos/200/300" alt="Random 200x300" class="random-img">
+            <img src="https://picsum.photos/600/700" alt="Random 600x700" class="large-img">
+        </div>
+        <div class="links">
+            <a href="https://github.com/QuantumChemist/OpenGLaDOS" target="_blank"><i class="fab fa-github"></i> GitHub Repository</a>
+            <a href="https://en.wikipedia.org/wiki/Cummingtonite" target="_blank"><i class="fas fa-book"></i> Cummingtonite Wiki</a>
+        </div>
+    </main>
+    <footer>Server time (JST): <span id="jst"></span></footer>
+<script>
+const tick = () => { const e = document.getElementById('jst');
+  if (e) e.textContent = new Date().toLocaleString('en-GB', {timeZone: 'Asia/Tokyo'}); };
+tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
