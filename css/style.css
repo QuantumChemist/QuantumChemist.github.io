@@ -816,7 +816,7 @@ footer {
   margin-top: 40px;
   padding: 24px 0;
   text-align: center;
-  font-size: clamp(0.75rem, 2.9vw, 0.9rem);
+  font-size: clamp(0.66rem, 2.55vw, 0.9rem);
   background: var(--header-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -824,8 +824,12 @@ footer {
 }
 
 footer .container {
-  padding-left: 12px;
-  padding-right: 12px;
+  padding-left: 10px !important;
+  padding-right: 10px !important;
+}
+
+footer p {
+  white-space: nowrap;
 }
 
 /* ==========================================================================
