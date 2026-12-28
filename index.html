@@ -215,11 +215,12 @@
                     <i class="fas fa-bars"></i>
                 </div>
                 <ul class="menu">
-                    <li><a class="primary" href="#presentation">About Me</a></li>
-                    <li><a class="primary" href="#projects">Projects</a></li>
+                    <li><a class="primary" href="#presentation" data-de="Über mich">About Me</a></li>
+                    <li><a class="primary" href="#projects" data-de="Projekte">Projects</a></li>
                     <li><a class="primary" href="#cv">CV</a></li>
-                    <li><a class="primary" href="https://www.linkedin.com/in/christina-ertural/details/experience/">Experience</a></li>
-                    <li><a class="primary" href="#contact">Contact</a></li>
+                    <li><a class="primary" href="https://www.linkedin.com/in/christina-ertural/details/experience/" data-de="Erfahrung">Experience</a></li>
+                    <li><a class="primary" href="#contact" data-de="Kontakt">Contact</a></li>
+                    <li><button id="lang-toggle" class="lang-toggle" type="button" aria-label="Sprache wechseln / switch language"><span data-lang="de">DE</span><i>|</i><span data-lang="en">EN</span></button></li>
                 </ul>
             </nav>
             <a href="/wp-admin/" aria-hidden="true" tabindex="-1" style="opacity:0.01;font-size:1px;position:absolute;left:-9999px;">&nbsp;</a>
@@ -227,15 +228,15 @@
     </header>
     <aside id="sky-controls" class="sky-glass-panel" hidden>
     <div class="sky-control-row">
-        <label for="sky-time-slider">Time: <strong id="sky-time-label">15:24</strong></label>
+        <label for="sky-time-slider"><span data-de="Uhrzeit:">Time:</span> <strong id="sky-time-label">15:24</strong></label>
         <input type="range" id="sky-time-slider" min="0" max="1439" value="924">
     </div>
     <div class="sky-control-row">
-        <label for="sky-day-slider">Day of Year: <strong id="sky-day-label">Dec 23 (357)</strong></label>
+        <label for="sky-day-slider"><span data-de="Tag im Jahr:">Day of Year:</span> <strong id="sky-day-label">Dec 23 (357)</strong></label>
         <input type="range" id="sky-day-slider" min="1" max="365" value="357">
     </div>
     <button id="sky-live-btn" class="sky-live-btn is-live" type="button">
-        <span class="live-dot"></span> Real-Time
+        <span class="live-dot"></span> <span data-de="Echtzeit">Real-Time</span>
     </button>
     </aside>
     <section id="hero">
@@ -243,8 +244,8 @@
             <div class="hero-content">
                 <div class="hero-text">
                     <h1>Christina Ertural</h1>
-                    <h2>Senior Software Architect, Computational Scientist & Full Stack Quantum Chemist</h2>
-                    <p>Python, C++, ML, HPC & Data Pipelines | From Research to Production</p>
+                    <h2 data-de="Senior Software Architect, Computational Scientist &amp; Full Stack Quantum Chemist">Senior Software Architect, Computational Scientist & Full Stack Quantum Chemist</h2>
+                    <p data-de="Python, C++, ML, HPC &amp; Data Pipelines | Von der Forschung in die Produktion">Python, C++, ML, HPC & Data Pipelines | From Research to Production</p>
                     <div class="icons">
                         <i class="fas fa-flask"></i>
                         <i class="fas fa-atom"></i>
@@ -266,35 +267,35 @@
 
     <section id="presentation">
         <div class="container">
-            <h2 class="section-title animate-on-scroll"><i class="fas fa-user-graduate"></i> About Me</h2>
+            <h2 class="section-title animate-on-scroll"><i class="fas fa-user-graduate"></i> <span data-de="Über mich">About Me</span></h2>
             <div class="presentation-content animate-on-scroll">
-                <p>
+                <p data-de="Hallo! Ich bin &lt;a href=&quot;https://g.co/kgs/Bi3Bdb&quot;&gt;Dr. Christina Ertural&lt;/a&gt;, Senior Software Architect, Computational Scientist und Full Stack Quantum Chemist. Ich verbinde tiefgehende Mathematik und Physik mit produktionsreifer Softwareentwicklung. Als PostDoc habe ich in der &lt;a href=&quot;https://digimatchem.github.io/team/#Alumni&quot;&gt;Digital Materials Chemistry Gruppe&lt;/a&gt; an der &lt;a href=&quot;https://www.bam.de/&quot;&gt;BAM&lt;/a&gt; in der Materialinformatik geforscht, und ich bin Kernentwicklerin der weltweit genutzten quantenchemischen Software &lt;a href=&quot;http://www.cohp.de/&quot;&gt;LOBSTER&lt;/a&gt;.">
                     Hello there! I'm <a href="https://g.co/kgs/Bi3Bdb">Dr. Christina Ertural</a>, a Senior Software Architect, Computational Scientist and Full Stack Quantum Chemist bridging deep mathematical and physical sciences with production-grade software development. I am a former PostDoc Researcher in materials informatics in the <a href="https://digimatchem.github.io/team/#Alumni">Digital Materials Chemistry group</a> at <a href="https://www.bam.de/">BAM</a> and a core developer of the globally utilized <a href="http://www.cohp.de/">LOBSTER</a> quantum chemistry software.
                 </p>
-                <p>
+                <p data-de="Meine Stärke liegt im Entwurf skalierbarer Python-Workflows, Datenpipelines mit hohem Durchsatz (ETL) und fortgeschrittener Automatisierungstools auf Basis von MongoDB und SQL. Ich bin auf High-Performance Computing (HPC) und das Training von Machine-Learning-Architekturen spezialisiert, um komplexe Herausforderungen in Industrie und Ökosystemen zu lösen.">
                     My expertise lies in designing scalable Python-based workflows, high-throughput data pipelines (ETL), and advanced automation tools 
                     powered by MongoDB and SQL. I specialize in High-Performance Computing (HPC) and training machine learning 
                     architectures to solve complex industry and ecosystem challenges.
                 </p>
-                <p>
+                <p data-de="Bisher habe ich innovative Python-Workflows mit MongoDB entwickelt, um &lt;a href=&quot;https://github.com/autoatml/autoplex&quot;&gt;die Erzeugung maschinell gelernter interatomarer Potentiale zu automatisieren&lt;/a&gt;, und gemeinsam mit der &lt;a href=&quot;https://deringer.chem.ox.ac.uk&quot;&gt;Deringer-Gruppe in Oxford&lt;/a&gt; nach neuen thermoelektrischen Materialien mit niedriger Wärmeleitfähigkeit gesucht. Außerdem setze ich Automatisierungstools für wissenschaftliche Workflows ein und verbinde in der Materialinformatik Machine Learning mit &lt;a href=&quot;https://joss.theoj.org/papers/10.21105/joss.06286.pdf&quot;&gt;chemischer Bindungsanalyse&lt;/a&gt;.">
                     So far, my work has focused on developing innovative Python-based workflows powered by MongoDB to 
                     <a href="https://github.com/autoatml/autoplex">automate machine-learned interatomic potential generation</a>, collaborating with the 
                     <a href="https://deringer.chem.ox.ac.uk">Deringer group from Oxford</a> to discover new low thermal conductivity thermoelectric 
                     materials. Furthermore, I specialize in employing automation tools for scientific workflows, combining machine learning with 
                     <a href="https://joss.theoj.org/papers/10.21105/joss.06286.pdf">chemical bonding analysis</a> in materials informatics.
                 </p>
-                <p>
+                <p data-de="Neben der akademischen Softwareentwicklung bin ich Tech-Gründerin. Als Co-Founder &amp; Lead AI Architect bei EnkiPonics entwerfe ich Echtzeit-Datenpipelines und Computer-Vision-Modelle (LSTM, Bayes-Netze, YOLO, CNNs) für geschlossene landwirtschaftliche Kreisläufe, von der Systemarchitektur bis zu Gesprächen mit B2B-Kunden.">
                     Beyond academic software engineering, I am a tech entrepreneur. As a Co-Founder &amp; Lead AI Architect at EnkiPonics, 
                     I design real-time data pipelines and computer vision models (LSTM, Bayes Networks, YOLO, CNNs) for closed-loop agricultural systems, 
                     driving everything from system architecture to B2B customer discovery.
                 </p>                
-                <p>
+                <p data-de="Ich baue auch kleinere Tools in C++, Python und JS/TS für verschiedenste Anwendungen. Auf meinem &lt;a href=&quot;https://github.com/QuantumChemist&quot;&gt;GitHub-Profil&lt;/a&gt; findest du meine Arbeit, und auf meinem &lt;a href=&quot;https://youtu.be/5-UuCt0cpuA&quot;&gt;YouTube-Kanal&lt;/a&gt; zeigt das Demovideo zum &lt;a href=&quot;https://scientificintelligence.org/campaigns/osi-hackathon-2026/submissions/99&quot;&gt;SmartCityFarm Agent von EnkiPonics&lt;/a&gt;, wie KI-Agenten Aquaponikanlagen steuern.">
                     I also build smaller tools in C++, Python, and JS/TS for a variety of applications. Check out my 
                     <a href="https://github.com/QuantumChemist">GitHub profile</a> to explore my work, or watch the 
                     <a href="https://scientificintelligence.org/campaigns/osi-hackathon-2026/submissions/99">SmartCityFarm Agent by EnkiPonics</a> demo video on my 
                     <a href="https://youtu.be/5-UuCt0cpuA">YouTube channel</a> for a glimpse into AI agents handling aquaponic systems.
                 </p>
-                <p>
+                <p data-de="Im Kern jedes Vorhabens steht für mich die stille Freude, zu sehen, wie aus grundlegenden Erkenntnissen robuste Lösungen für die echte Welt werden, ob in agilen Start-ups oder etablierten Industrieteams, in fester Position oder flexibel auf Projektbasis.">
                     At the heart of every endeavor is the quiet satisfaction of seeing fundamental insights evolve into resilient, real-world solutions across both agile ventures and established industry teams, whether in a dedicated role or a flexible, project-based capacity.
                 </p>
             </div>
@@ -304,33 +305,33 @@
     <!-- PROJECTS SECTION -->
     <section id="projects">
         <div class="container">
-            <h2 class="section-title animate-on-scroll"><i class="fas fa-tools"></i> Projects</h2>
+            <h2 class="section-title animate-on-scroll"><i class="fas fa-tools"></i> <span data-de="Projekte">Projects</span></h2>
             <div class="projects-grid">
                 <div class="project-card animate-on-scroll">
                 <div class="project-icon"><i class="fas fa-atom"></i></div>
                     <h3>AutoPLEX</h3>
-                    <p>Automated <strong>Python</strong>-based workflow for machine-learned interatomic potential generation. Using the 
+                    <p data-de="Automatisierter &lt;strong&gt;Python&lt;/strong&gt;-Workflow zur Erzeugung maschinell gelernter interatomarer Potentiale. Er nutzt Frameworks des &lt;a href=&quot;https://legacy.materialsproject.org/about#:~:text=Christina%20Ertural&quot;&gt;Materials Project&lt;/a&gt; wie &lt;a href=&quot;https://github.com/materialsproject/atomate2&quot;&gt;atomate2&lt;/a&gt; und &lt;a href=&quot;https://github.com/materialsproject/jobflow&quot;&gt;jobflow&lt;/a&gt; sowie die Datenbank &lt;a href=&quot;https://www.mongodb.com/&quot;&gt;MongoDB&lt;/a&gt;.">Automated <strong>Python</strong>-based workflow for machine-learned interatomic potential generation. Using the 
                         <a href="https://legacy.materialsproject.org/about#:~:text=Christina%20Ertural">Materials project</a> frameworks like 
                         <a href="https://github.com/materialsproject/atomate2">atomate2</a> and 
                         <a href="https://github.com/materialsproject/jobflow">jobflow</a> as well as the <a href="https://www.mongodb.com/">MongoDB</a> 
                         database program.</p>
-                    <a href="https://github.com/autoatml/autoplex" class="read-more">Learn More</a>
+                    <a href="https://github.com/autoatml/autoplex" class="read-more" data-de="Mehr erfahren">Learn More</a>
                 </div>
                 <div class="project-card animate-on-scroll">
                     <div class="project-icon"><i class="fas fa-flask"></i></div>
                     <h3>LOBSTER</h3>
-                    <p>A <strong>C++</strong> application for chemical bonding analysis from plane waves. Built on 
+                    <p data-de="Eine &lt;strong&gt;C++&lt;/strong&gt;-Anwendung zur chemischen Bindungsanalyse aus ebenen Wellen, aufgebaut auf &lt;a href=&quot;https://www.boost.org/&quot;&gt;boost&lt;/a&gt; und &lt;a href=&quot;https://eigen.tuxfamily.org/index.php?title=Main_Page&quot;&gt;Eigen&lt;/a&gt;.">A <strong>C++</strong> application for chemical bonding analysis from plane waves. Built on 
                         <a href="https://www.boost.org/">boost</a> and <a href="https://eigen.tuxfamily.org/index.php?title=Main_Page">Eigen</a> 
                         frameworks.</p>
-                    <a href="http://cohp.de/" class="read-more">Learn More</a>
+                    <a href="http://cohp.de/" class="read-more" data-de="Mehr erfahren">Learn More</a>
                 </div>
                 <div class="project-card animate-on-scroll">
                     <div class="project-icon"><i class="fas fa-fish"></i></div>
                     <h3>EnkiPonics</h3>
-                    <p>As a Co-Founder of <strong>EnkiPonics</strong>, I am co-developing LoopingPilot, a digital solution for operating aquaponics 
+                    <p data-de="Als Co-Founder von &lt;strong&gt;EnkiPonics&lt;/strong&gt; entwickle ich LoopingPilot mit, eine digitale Lösung für den Betrieb von Aquaponikanlagen. LoopingPilot Core baut auf einer &lt;strong&gt;Python&lt;/strong&gt;-KI-Infrastruktur auf, etwa mit LSTMs, Bayes-Netzen, CNNs und YOLO. Wir sind derzeit in der Vorgründungsphase.">As a Co-Founder of <strong>EnkiPonics</strong>, I am co-developing LoopingPilot, a digital solution for operating aquaponics 
                         systems. LoopingPilot Core builds on a <strong>Python</strong> AI infrastructure like e.g. LSTMs, Bayes Networks, CNNs and YOLO. 
                         We are currently in the pre-founding stage.</p>
-                    <a href="https://enkiponics.de/" class="read-more">Learn More</a>
+                    <a href="https://enkiponics.de/" class="read-more" data-de="Mehr erfahren">Learn More</a>
                 </div>
                 </div>
             </div>
@@ -339,94 +340,94 @@
 
     <section id="cv">
         <div class="container">
-            <h2 class="section-title animate-on-scroll"><i class="fas fa-briefcase"></i> Curriculum Vitae</h2>
+            <h2 class="section-title animate-on-scroll"><i class="fas fa-briefcase"></i> <span data-de="Lebenslauf">Curriculum Vitae</span></h2>
             <div class="cv-content">
                 <div class="cv-section animate-on-scroll">
-                    <h3>Professional Experience</h3>
+                    <h3 data-de="Berufserfahrung">Professional Experience</h3>
                     <div class="cv-item">
-                        <h4>Co-Founder & Lead AI Architect | Senior Software Engineer</h4>
-                        <p class="institution">EnkiPonics (Pre-Founding Deep-Tech Project) • 2026 - Present</p>
-                        <p>Architecting and implementing custom machine learning core models in Python to stabilize biological cycles using multi-sensor 
+                        <h4 data-de="Co-Founder &amp; Lead AI Architect | Senior Software Engineer">Co-Founder & Lead AI Architect | Senior Software Engineer</h4>
+                        <p class="institution" data-de="EnkiPonics (Deep-Tech-Projekt in Vorgründung) • 2026 bis heute">EnkiPonics (Pre-Founding Deep-Tech Project) • 2026 - Present</p>
+                        <p data-de="Entwurf und Implementierung eigener Machine-Learning-Kernmodelle in Python, um biologische Kreisläufe anhand von IoT-Daten mehrerer Sensoren zu stabilisieren.">Architecting and implementing custom machine learning core models in Python to stabilize biological cycles using multi-sensor 
                             IoT data streams.</p>
-                        <p>Developing high-performance time-series algorithms and computer vision pipelines (LSTMs, Bayesian Networks, CNNs, YOLO) to predict ecosystem imbalances.</p>
-                        <p>Leading B2B customer discovery interviews to translate market needs into concrete technical software specifications.</p>
+                        <p data-de="Entwicklung performanter Zeitreihenalgorithmen und Computer-Vision-Pipelines (LSTMs, Bayes-Netze, CNNs, YOLO) zur Vorhersage von Ungleichgewichten im Ökosystem.">Developing high-performance time-series algorithms and computer vision pipelines (LSTMs, Bayesian Networks, CNNs, YOLO) to predict ecosystem imbalances.</p>
+                        <p data-de="Leitung von B2B-Kundeninterviews, um Marktbedürfnisse in konkrete technische Softwareanforderungen zu übersetzen.">Leading B2B customer discovery interviews to translate market needs into concrete technical software specifications.</p>
                     </div>
                     <div class="cv-item">
                         <h4>ML & Workflow Software Architect (PostDoc Researcher)</h4>
-                        <p class="institution">Bundesanstalt für Materialforschung und -prüfung (BAM) • 2022 - 2025</p>
-                        <p>Architected and deployed automated, high-throughput Python workflow frameworks (AutoPLEX) for large-scale data analysis 
+                        <p class="institution" data-de="Bundesanstalt für Materialforschung und -prüfung (BAM) • 2022 bis 2025">Bundesanstalt für Materialforschung und -prüfung (BAM) • 2022 - 2025</p>
+                        <p data-de="Entwurf und Betrieb automatisierter Python-Workflow-Frameworks mit hohem Durchsatz (AutoPLEX) für große Datenanalysen und die Erzeugung von ML-Potentialen.">Architected and deployed automated, high-throughput Python workflow frameworks (AutoPLEX) for large-scale data analysis 
                             and ML potential generation.</p>
-                        <p>Managed complex MongoDB infrastructures and scaled open-source codebases to over 20,000+ active downloads.</p>
-                        <p>Collaborated internationally with the Deringer Group (University of Oxford) to discover new low thermal conductivity 
+                        <p data-de="Verwaltung komplexer MongoDB-Infrastrukturen und Ausbau von Open-Source-Codebasen auf über 20.000 aktive Downloads.">Managed complex MongoDB infrastructures and scaled open-source codebases to over 20,000+ active downloads.</p>
+                        <p data-de="Internationale Zusammenarbeit mit der Deringer-Gruppe (University of Oxford) zur Entdeckung neuer thermoelektrischer Materialien mit niedriger Wärmeleitfähigkeit.">Collaborated internationally with the Deringer Group (University of Oxford) to discover new low thermal conductivity 
                             thermoelectric materials.</p>
-                        <p>Mentored and supervised PhD, Bachelor's, Master's, and undergraduate lab students in computational chemistry and 
+                        <p data-de="Betreuung von Promovierenden, Bachelor- und Masterstudierenden sowie Praktikanten in Computerchemie und Softwareentwicklung.">Mentored and supervised PhD, Bachelor's, Master's, and undergraduate lab students in computational chemistry and 
                             software development.</p>
                     </div>
                     <div class="cv-item">
-                        <h4>Visiting Researcher | ML in computational chemistry</h4>
-                        <p class="institution">University of Oxford • April/May 2023</p>
-                        <p>Collaborated with the Deringer group on advanced materials informatics, leading to the co-conceptualization of the AutoPLEX 
+                        <h4 data-de="Gastwissenschaftlerin | ML in der Computerchemie">Visiting Researcher | ML in computational chemistry</h4>
+                        <p class="institution" data-de="University of Oxford • April/Mai 2023">University of Oxford • April/May 2023</p>
+                        <p data-de="Zusammenarbeit mit der Deringer-Gruppe zu Materialinformatik, aus der das Konzept für das AutoPLEX-Ökosystem mit entstanden ist. Fachworkshops und Vorträge gehalten.">Collaborated with the Deringer group on advanced materials informatics, leading to the co-conceptualization of the AutoPLEX 
                             ecosystem. Delivered specialized technical workshops and lectures.</p>
                     </div>
                     <div class="cv-item">
-                        <h4>Software Developer & Research Assistant</h4>
+                        <h4 data-de="Softwareentwicklerin &amp; wissenschaftliche Mitarbeiterin">Software Developer & Research Assistant</h4>
                         <p class="institution">RWTH Aachen University • 2017 - 2022</p>
-                        <p>Led large-scale computational research projects. Supervised core C++ development for the LOBSTER simulation software. 
+                        <p data-de="Leitung großer computergestützter Forschungsprojekte. Betreuung der C++-Kernentwicklung der Simulationssoftware LOBSTER sowie von Bachelor- und Masterstudierenden und Praktikanten.">Led large-scale computational research projects. Supervised core C++ development for the LOBSTER simulation software. 
                             Mentored and supervised Bachelor's, Master's, and undergraduate lab students.</p>
                     </div>
                 </div>
 
                 <div class="cv-section animate-on-scroll">
-                    <h3>Memberships</h3>
+                    <h3 data-de="Mitgliedschaften">Memberships</h3>
                     <div class="cv-item">
-                        <h4>Member of the Royal Society of Chemistry (MRSC)</h4>
+                        <h4 data-de="Mitglied der Royal Society of Chemistry (MRSC)">Member of the Royal Society of Chemistry (MRSC)</h4>
                         <p class="institution">RSC • 2023-2028</p>
-                        <p>Recognition of the scientific impact.</p>
+                        <p data-de="Anerkennung der wissenschaftlichen Wirkung.">Recognition of the scientific impact.</p>
                     </div>
                 </div>
 
                 <div class="cv-section animate-on-scroll">
-                    <h3>Education</h3>
+                    <h3 data-de="Ausbildung">Education</h3>
                     <div class="cv-item">
-                        <h4>Dr. rer. nat. in Chemistry</h4>
+                        <h4 data-de="Dr. rer. nat. in Chemie">Dr. rer. nat. in Chemistry</h4>
                         <p class="institution">RWTH Aachen University • 2017-2022</p>
-                        <p>Specialization in Software Development and Chemical Bonding Analysis,</p>
-                        <p><a href="https://publications.rwth-aachen.de/record/849333" class="read-more">Dissertation</a> Über die elektronische Struktur 
+                        <p data-de="Schwerpunkt Softwareentwicklung und chemische Bindungsanalyse">Specialization in Software Development and Chemical Bonding Analysis,</p>
+                        <p><a href="https://publications.rwth-aachen.de/record/849333" class="read-more"><span data-de="Dissertation">Dissertation</span></a> Über die elektronische Struktur 
                             funktioneller Festkörpermaterialien und ihre Beschreibung mittels lokaler Bindungsindikatoren</p>
-                        <p>(On the electronic structure of solid-state functional materials and their characterization using local bonding indicators)</p>
-                        <p>Supervised by Prof. Dr. Richard Dronskowski</p>
+                        <p data-de="">(On the electronic structure of solid-state functional materials and their characterization using local bonding indicators)</p>
+                        <p data-de="Betreut von Prof. Dr. Richard Dronskowski">Supervised by Prof. Dr. Richard Dronskowski</p>
                     </div>
                     <div class="cv-item">
-                        <h4>Master of Science in Chemistry</h4>
+                        <h4 data-de="Master of Science in Chemie">Master of Science in Chemistry</h4>
                         <p class="institution">RWTH Aachen University • 2015-2017</p>
-                        <p>Specialization in theoretical and catalytic chemistry</p>
+                        <p data-de="Schwerpunkt Theoretische Chemie und Katalyse">Specialization in theoretical and catalytic chemistry</p>
                     </div>
                 </div>
 
                 <div class="cv-section animate-on-scroll">
-                    <h3>Skill Portfolio</h3>
+                    <h3 data-de="Kompetenzen">Skill Portfolio</h3>
                     <ul class="skills-list">
-                        <li><span>Software Development in C++ and Python</span></li>
-                        <li><span>BI Specialist in SQL & Relational Databases</span></li>
-                        <li><span>Databases: MySQL, MongoDB</span></li>
-                        <li><span>AI Modelling for Aquaponics</span></li>
-                        <li><span>B2B Marketing</span></li>
-                        <li><span>Project management: Business cases, Kanban & Co.</span></li>
-                        <li><span>Collaborative Open-Source Code Development</span></li>
-                        <li><span>Artificial Intelligence & Machine Learning</span></li>
-                        <li><span>Materials Informatics</span></li>
-                        <li><span>Scientific Programming</span></li>
-                        <li><span>Data Analysis and Visualization</span></li>
-                        <li><span>Scientific Projects</span></li>
-                        <li><span>Graphic design with Adobe Illustrator & Photoshop</span></li>
-                        <li><span>Electronic-Structure Theory</span></li>
-                        <li><span>Data Science</span></li>
-                        <li><span>Quantum Chemical Modeling</span></li>
+                        <li><span data-de="Softwareentwicklung in C++ und Python">Software Development in C++ and Python</span></li>
+                        <li><span data-de="BI-Spezialistin für SQL &amp; relationale Datenbanken">BI Specialist in SQL & Relational Databases</span></li>
+                        <li><span data-de="Datenbanken: MySQL, MongoDB">Databases: MySQL, MongoDB</span></li>
+                        <li><span data-de="KI-Modellierung für Aquaponik">AI Modelling for Aquaponics</span></li>
+                        <li><span data-de="B2B-Marketing">B2B Marketing</span></li>
+                        <li><span data-de="Projektmanagement: Business Cases, Kanban &amp; Co.">Project management: Business cases, Kanban & Co.</span></li>
+                        <li><span data-de="Gemeinschaftliche Open-Source-Entwicklung">Collaborative Open-Source Code Development</span></li>
+                        <li><span data-de="Künstliche Intelligenz &amp; Machine Learning">Artificial Intelligence & Machine Learning</span></li>
+                        <li><span data-de="Materialinformatik">Materials Informatics</span></li>
+                        <li><span data-de="Wissenschaftliches Programmieren">Scientific Programming</span></li>
+                        <li><span data-de="Datenanalyse und Visualisierung">Data Analysis and Visualization</span></li>
+                        <li><span data-de="Wissenschaftliche Projekte">Scientific Projects</span></li>
+                        <li><span data-de="Grafikdesign mit Adobe Illustrator &amp; Photoshop">Graphic design with Adobe Illustrator & Photoshop</span></li>
+                        <li><span data-de="Elektronenstrukturtheorie">Electronic-Structure Theory</span></li>
+                        <li><span data-de="Data Science">Data Science</span></li>
+                        <li><span data-de="Quantenchemische Modellierung">Quantum Chemical Modeling</span></li>
                     </ul>
                 </div>
             </div>
             <div class="cv-download animate-on-scroll">
-                <a href="https://quantumchemist.de/utils/cv.pdf" class="button"><i class="fas fa-download"></i> Download my full CV</a>
+                <a href="https://quantumchemist.de/utils/cv.pdf" class="button"><i class="fas fa-download"></i> <span data-de="Vollständigen Lebenslauf herunterladen">Download my full CV</span></a>
             </div>
         </div>
     </section>
@@ -434,26 +435,26 @@
     <!-- SIDE PROJECTS SECTION -->
     <section id="projects">
         <div class="container">
-            <h2 class="section-title animate-on-scroll"><i class="fas fa-tools"></i> Side Projects & Experiments</h2>
+            <h2 class="section-title animate-on-scroll"><i class="fas fa-tools"></i> <span data-de="Nebenprojekte &amp; Experimente">Side Projects & Experiments</span></h2>
             <div class="projects-grid">
                 <div class="project-card animate-on-scroll">
                 <div class="project-icon"><i class="fas fa-brain"></i></div>
                     <h3>Parse-Patrol</h3>
-                    <p><strong>Python</strong>-based tool for parsing large quantum chemistry software files with <strong>MCP</strong> servers and 
+                    <p data-de="&lt;strong&gt;Python&lt;/strong&gt;-Tool zum Parsen großer Dateien aus Quantenchemie-Software mit &lt;strong&gt;MCP&lt;/strong&gt;-Servern und KI-Agenten. Ein &lt;a href=&quot;https://youtu.be/fSAyi5ubkR0&quot;&gt;Demovideo&lt;/a&gt; gibt es auf meinem YouTube-Kanal."><strong>Python</strong>-based tool for parsing large quantum chemistry software files with <strong>MCP</strong> servers and 
                         AI agents. You can find a <a href="https://youtu.be/fSAyi5ubkR0">demo video</a> on my YouTube channel.</p>
-                    <a href="https://github.com/ndaelman-hu/parse-patrol" class="read-more">Learn More</a>
+                    <a href="https://github.com/ndaelman-hu/parse-patrol" class="read-more" data-de="Mehr erfahren">Learn More</a>
                 </div>
                 <div class="project-card animate-on-scroll">
                     <div class="project-icon"><i class="fas fa-robot"></i></div>
                     <h3>OpenGLaDOS</h3>
-                    <p><strong>Python</strong>-based Discord chatbot. Text-based AI chatbot for various tasks to entertain the users.</p>
-                    <a href="https://github.com/QuantumChemist/OpenGLaDOS" class="read-more">Learn More</a>
+                    <p data-de="&lt;strong&gt;Python&lt;/strong&gt;-basierter Discord-Chatbot. Ein textbasierter KI-Chatbot für verschiedene Aufgaben zur Unterhaltung der Nutzer."><strong>Python</strong>-based Discord chatbot. Text-based AI chatbot for various tasks to entertain the users.</p>
+                    <a href="https://github.com/QuantumChemist/OpenGLaDOS" class="read-more" data-de="Mehr erfahren">Learn More</a>
                 </div>
                 <div class="project-card animate-on-scroll">
                     <div class="project-icon"><i class="fas fa-calendar-alt"></i></div>
                     <h3>The Homologous Month Series</h3>
-                    <p>A privacy-first <strong>JavaScript</strong> Progressive Web App (<strong>PWA</strong>) featuring a symmetric 13×28-day calendar system for distortion-free menstrual cycle tracking and visual pattern recognition. Built with zero backend infrastructure, storing user data exclusively in the user's private <strong>Google Drive</strong> appDataFolder.</p>
-                    <a href="https://github.com/QuantumChemist/The-Homologous-Month-Series" class="read-more">Learn More</a>
+                    <p data-de="Eine &lt;strong&gt;JavaScript&lt;/strong&gt; Progressive Web App (&lt;strong&gt;PWA&lt;/strong&gt;) mit Datenschutz an erster Stelle. Ein symmetrischer Kalender mit 13×28 Tagen ermöglicht verzerrungsfreies Zyklustracking und das Erkennen von Mustern. Ganz ohne Backend, die Daten liegen ausschließlich im privaten appDataFolder deines &lt;strong&gt;Google Drive&lt;/strong&gt;.">A privacy-first <strong>JavaScript</strong> Progressive Web App (<strong>PWA</strong>) featuring a symmetric 13×28-day calendar system for distortion-free menstrual cycle tracking and visual pattern recognition. Built with zero backend infrastructure, storing user data exclusively in the user's private <strong>Google Drive</strong> appDataFolder.</p>
+                    <a href="https://github.com/QuantumChemist/The-Homologous-Month-Series" class="read-more" data-de="Mehr erfahren">Learn More</a>
                 </div>
                 </div>
             </div>
@@ -462,19 +463,19 @@
 
     <section id="contact">
         <div class="container">
-            <h2 class="section-title animate-on-scroll"><i class="fas fa-envelope"></i> Contact</h2>
+            <h2 class="section-title animate-on-scroll"><i class="fas fa-envelope"></i> <span data-de="Kontakt">Contact</span></h2>
             <div class="contact-content">
                 <div class="contact-info animate-on-scroll">
                     <div class="image-with-description">
                         <img src="./images/pic_aquaponics.png" alt="Visiting an aquaponic facility" class="contact-image animate-on-scroll" style="width: 256px;">
-                        <p class="image-description">Field research for EnkiPonics at an aquaponic facility.</p>
+                        <p class="image-description" data-de="Feldforschung für EnkiPonics in einer Aquaponikanlage.">Field research for EnkiPonics at an aquaponic facility.</p>
                     </div>
                     <div class="image-with-description">
                         <a href="https://fakultaeten.hu-berlin.de/en/mnf/forschung_internationales/grs/salsa/SALSA_MM/salsa-make-and-measure-2023-1#show" style="text-decoration: none; color: inherit;">
                             <img src="./images/pic3.png" alt="Materials chemistry science conference" class="contact-image animate-on-scroll" style="width: 256px;">
                         </a>
                         <a href="https://opus4.kobv.de/opus4-bam/frontdoor/index/index/docId/58374" style="text-decoration: none; color: inherit;">
-                            <p class="image-description">Discussing machine-learned interatomic potentials within materials chemistry science at the 
+                            <p class="image-description" data-de="Diskussion über maschinell gelernte interatomare Potentiale in der Materialchemie auf der Konferenz SALSA 2023.">Discussing machine-learned interatomic potentials within materials chemistry science at the 
                                 SALSA 2023 conference.</p>
                         </a>
                     </div>
@@ -498,7 +499,7 @@
                             <input type="text" id="name" name="name" required>
                         </div>
                         <div class="form-group">
-                            <label for="email">Email</label>
+                            <label for="email" data-de="E-Mail">Email</label>
                             <input type="email" id="email" name="email" required>
                         </div>
                         <!-- Honeypot field -->
@@ -506,10 +507,10 @@
                             <input type="text" id="website" name="website" aria-label="Website" autocomplete="new-password" tabindex="-1">
                         </div>
                         <div class="form-group">
-                            <label for="message">Message</label>
+                            <label for="message" data-de="Nachricht">Message</label>
                             <textarea id="message" name="message" rows="11" style="height: 33em;" required></textarea>
                         </div>
-                        <button type="submit" class="button">Contact me!</button>
+                        <button type="submit" class="button" data-de="Schreib mir!">Contact me!</button>
                     </form>
                 </div>
             </div>
@@ -518,9 +519,10 @@
 
     <footer>
         <div class="container">
-            <p>&copy; <span id="current-year">2027</span> Christina Ertural - All Rights Reserved | <a class="secondary" href="https://github.com/QuantumChemist" target="_blank" rel="noopener noreferrer">QuantumChemist</a> | <a class="secondary" href="https://www.quantumchemist.de/impressum" target="_blank" rel="noopener noreferrer">Impressum</a></p>
+            <p>&copy; <span id="current-year">2027</span> Christina Ertural - <span data-de="Alle Rechte vorbehalten">All Rights Reserved</span> | <a class="secondary" href="https://github.com/QuantumChemist" target="_blank" rel="noopener noreferrer">QuantumChemist</a> | <a class="secondary" href="https://www.quantumchemist.de/impressum" target="_blank" rel="noopener noreferrer">Impressum</a></p>
         </div>
     </footer>
     <script src="js/main.js"></script>
+    <script src="js/lang.js"></script>
 </body>
 </html>
