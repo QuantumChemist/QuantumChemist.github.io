@@ -686,7 +686,7 @@ section {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
   gap: 32px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .contact-info {
@@ -771,6 +771,26 @@ section {
   border-radius: 16px;
   box-shadow: var(--glass-shadow);
 }
+
+.contact-form,
+.contact-form form {
+  display: flex;
+  flex-direction: column;
+}
+.contact-form form { flex: 1; }
+
+/* die Gruppe mit dem Textfeld bekommt den ganzen Restplatz */
+.contact-form .form-group:has(textarea) {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.contact-form textarea {
+  flex: 1;
+  min-height: 12em;
+  resize: none;
+}
+.contact-form .button { align-self: flex-start; }
 
 .form-group {
   margin-bottom: 18px;
