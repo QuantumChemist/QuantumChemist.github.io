@@ -1103,3 +1103,10 @@ footer p {
 .lang-toggle span { opacity: 0.55; }
 .lang-toggle span.active { opacity: 1; font-weight: 800; }
 @media (min-width: 769px) { .menu { align-items: center; } }
+
+/* Logo links, alles andere rechtsbündig (Toggle auch mobil neben dem Burger) */
+header nav { justify-content: flex-start; gap: 16px; }
+header nav .logo { margin-right: auto; }
+@media (max-width: 420px) {
+  .lang-toggle { padding: 0 9px; gap: 5px; font-size: 0.78rem; }
+}
