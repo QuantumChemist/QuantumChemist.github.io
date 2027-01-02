@@ -4,3 +4,4 @@ Allow: /$
 Allow: /index.html
 Allow: /The-Homologous-Month-Series/$
 Allow: /The-Homologous-Month-Series/index.html
+Allow: /The-Homologous-Month-Series/demo/
